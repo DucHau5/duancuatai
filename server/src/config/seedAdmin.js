@@ -6,7 +6,11 @@ export async function seedAdmin() {
 
   const exists = await User.findOne({ email: adminEmail });
   if (exists) {
-    console.log('Admin đã tồn tại.');
+    // Reset password để đảm bảo password được hash đúng
+    exists.password = adminPassword;
+    exists.role = 'admin';
+    await exists.save();
+    console.log('✅ Admin đã tồn tại, đã reset password:', adminEmail);
     return;
   }
   const admin = new User({
@@ -16,5 +20,5 @@ export async function seedAdmin() {
     role: 'admin'
   });
   await admin.save();
-  console.log('Đã tạo tài khoản admin mặc định:', adminEmail);
+  console.log('✅ Đã tạo tài khoản admin mặc định:', adminEmail);
 }

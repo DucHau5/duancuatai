@@ -9,7 +9,8 @@ body,html,#root{height:100%;margin:0}
 /* Cards & forms */
 .card{background:#fff;color:#222;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.06);max-width:500px;margin:16px auto}
 .form{display:flex;flex-direction:column;gap:10px;margin-top:10px}
-.form input{padding:10px;border:1px solid #ddd;border-radius:6px}
+.form input{padding:10px;border:1px solid #ddd;border-radius:6px;color:#222 !important;background:#fff !important}
+.form input::placeholder{color:#999 !important}
 button{background:#1677ff;color:#fff;border:none;padding:10px 14px;border-radius:6px;cursor:pointer}
 button[disabled]{opacity:.6}
 .error{color:#d03050}

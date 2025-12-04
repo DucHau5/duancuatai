@@ -70,18 +70,21 @@ body {
   border: 1px solid #ccc;
   margin-bottom: 15px;
   font-size: 14px;
+  color: #222 !important;
+  background: #fff !important;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .checkout-shipping input:focus,
 .checkout-shipping select:focus {
   outline: none;
-  border-color: #000;
-  box-shadow: 0 0 0 2px rgba(0,0,0,0.1);
+  border-color: #1677ff;
+  box-shadow: 0 0 0 3px rgba(22,119,255,0.1);
+  color: #222 !important;
 }
 
 .checkout-shipping input::placeholder {
-  color: #999;
+  color: #999 !important;
 }
 
 /* ======= Đơn hàng ======= */
@@ -206,6 +209,12 @@ body {
   border: 1px solid #ddd;
   border-radius: 8px;
   font-size: 14px;
+  color: #222 !important;
+  background: #fff !important;
+}
+
+.voucher-input::placeholder {
+  color: #999 !important;
 }
 
 .apply-voucher-btn {

@@ -18,8 +18,11 @@ export default function CheckoutFull() {
     name: user.name || "",
     phone: user.phone || "",
     province: "",
+    provinceName: "",
     district: "",
+    districtName: "",
     ward: "",
+    wardName: "",
     address: "",
   });
 
@@ -275,18 +278,24 @@ export default function CheckoutFull() {
         salePrice: item.salePrice || item.price,
       }));
 
+      // Prepare shipping data with both code and name
+      const shippingData = {
+        name: shipping.name,
+        phone: shipping.phone,
+        address: shipping.address,
+        province: shipping.province,
+        provinceName: shipping.provinceName || provinces.find(p => p.code === shipping.province)?.name || "",
+        district: shipping.district,
+        districtName: shipping.districtName || districts.find(d => d.code === shipping.district)?.name || "",
+        ward: shipping.ward,
+        wardName: shipping.wardName || wards.find(w => w.code === shipping.ward)?.name || ""
+      };
+
       console.log("📤 Creating order with data:", {
         items: normalizedItems,
         itemsCount: normalizedItems.length,
         paymentMethod,
-        shipping: {
-          name: shipping.name,
-          phone: shipping.phone,
-          province: shipping.province,
-          district: shipping.district,
-          ward: shipping.ward,
-          address: shipping.address
-        }
+        shipping: shippingData
       });
 
       // Validate items trước khi gửi
@@ -307,7 +316,7 @@ export default function CheckoutFull() {
       const { data: orderData } = await api.post("/orders", {
         items: normalizedItems,
         paymentMethod,
-        shipping,
+        shipping: shippingData,
       });
 
       if (!orderData) {
@@ -402,7 +411,13 @@ export default function CheckoutFull() {
               <h3>Địa chỉ giao hàng</h3>
               <p><strong>Người nhận:</strong> {order.shipping.name}</p>
               <p><strong>Địa chỉ:</strong> {order.shipping.address}</p>
-              
+              {order.shipping.wardName && <p><strong>Phường/Xã:</strong> {order.shipping.wardName}</p>}
+              {order.shipping.districtName && <p><strong>Quận/Huyện:</strong> {order.shipping.districtName}</p>}
+              {order.shipping.provinceName && <p><strong>Tỉnh/TP:</strong> {order.shipping.provinceName}</p>}
+              {/* Fallback for old orders */}
+              {!order.shipping.wardName && order.shipping.ward && <p><strong>Phường/Xã:</strong> {order.shipping.ward}</p>}
+              {!order.shipping.districtName && order.shipping.district && <p><strong>Quận/Huyện:</strong> {order.shipping.district}</p>}
+              {!order.shipping.provinceName && order.shipping.province && <p><strong>Tỉnh/TP:</strong> {order.shipping.province}</p>}
               <p><strong>Số điện thoại:</strong> {order.shipping.phone}</p>
             </div>
           )}
@@ -441,9 +456,18 @@ export default function CheckoutFull() {
         <label>Tỉnh / Thành phố</label>
         <select
           value={shipping.province}
-          onChange={(e) =>
-            setShipping({ ...shipping, province: e.target.value })
-          }
+          onChange={(e) => {
+            const selectedProvince = provinces.find(p => p.code === e.target.value);
+            setShipping({ 
+              ...shipping, 
+              province: e.target.value,
+              provinceName: selectedProvince?.name || "",
+              district: "",
+              districtName: "",
+              ward: "",
+              wardName: ""
+            });
+          }}
         >
           <option value="">Chọn tỉnh</option>
           {provinces.map((p) => (
@@ -455,9 +479,16 @@ export default function CheckoutFull() {
         <select
           value={shipping.district}
           disabled={!shipping.province}
-          onChange={(e) =>
-            setShipping({ ...shipping, district: e.target.value })
-          }
+          onChange={(e) => {
+            const selectedDistrict = districts.find(d => d.code === e.target.value);
+            setShipping({ 
+              ...shipping, 
+              district: e.target.value,
+              districtName: selectedDistrict?.name || "",
+              ward: "",
+              wardName: ""
+            });
+          }}
         >
           <option value="">Chọn huyện</option>
           {districts.map((d) => (
@@ -469,9 +500,14 @@ export default function CheckoutFull() {
         <select
           value={shipping.ward}
           disabled={!shipping.district}
-          onChange={(e) =>
-            setShipping({ ...shipping, ward: e.target.value })
-          }
+          onChange={(e) => {
+            const selectedWard = wards.find(w => w.code === e.target.value);
+            setShipping({ 
+              ...shipping, 
+              ward: e.target.value,
+              wardName: selectedWard?.name || ""
+            });
+          }}
         >
           <option value="">Chọn xã</option>
           {wards.map((w) => (

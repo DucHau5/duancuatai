@@ -39,7 +39,8 @@ const ChatBox = () => {
     }
 
     try {
-      await addToCart(product.id, null, null, 1)
+      const productId = product.id || product._id
+      await addToCart(productId, null, null, 1)
       alert('Đã thêm sản phẩm vào giỏ hàng!')
     } catch (error) {
       console.error('Error adding to cart:', error)
@@ -153,43 +154,46 @@ const ChatBox = () => {
                 <div className="chatbot-products">
                   <div className="chatbot-products-title">🛍️ Sản phẩm gợi ý:</div>
                   <div className="chatbot-products-list">
-                    {message.products.map((product) => (
-                      <div key={product.id} className="chatbot-product-card">
-                        {product.image && (
-                          <img 
-                            src={product.image} 
-                            alt={product.name}
-                            className="chatbot-product-image"
-                            onClick={() => handleViewProduct(product.id)}
-                          />
-                        )}
-                        <div className="chatbot-product-info">
-                          <div 
-                            className="chatbot-product-name"
-                            onClick={() => handleViewProduct(product.id)}
-                          >
-                            {product.name}
-                          </div>
-                          <div className="chatbot-product-price">
-                            {product.price.toLocaleString('vi-VN')} ₫
-                          </div>
-                          <div className="chatbot-product-actions">
-                            <button
-                              className="chatbot-btn-view"
-                              onClick={() => handleViewProduct(product.id)}
+                    {message.products.map((product) => {
+                      const productId = product.id || product._id
+                      return (
+                        <div key={productId} className="chatbot-product-card">
+                          {product.image && (
+                            <img 
+                              src={product.image} 
+                              alt={product.name}
+                              className="chatbot-product-image"
+                              onClick={() => handleViewProduct(productId)}
+                            />
+                          )}
+                          <div className="chatbot-product-info">
+                            <div 
+                              className="chatbot-product-name"
+                              onClick={() => handleViewProduct(productId)}
                             >
-                              <FaEye /> Xem
-                            </button>
-                            <button
-                              className="chatbot-btn-cart"
-                              onClick={() => handleAddToCart(product)}
-                            >
-                              <FaShoppingCart /> Thêm vào giỏ
-                            </button>
+                              {product.name}
+                            </div>
+                            <div className="chatbot-product-price">
+                              {product.price.toLocaleString('vi-VN')} ₫
+                            </div>
+                            <div className="chatbot-product-actions">
+                              <button
+                                className="chatbot-btn-view"
+                                onClick={() => handleViewProduct(productId)}
+                              >
+                                <FaEye /> Xem
+                              </button>
+                              <button
+                                className="chatbot-btn-cart"
+                                onClick={() => handleAddToCart(product)}
+                              >
+                                <FaShoppingCart /> Thêm vào giỏ
+                              </button>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    ))}
+                      )
+                    })}
                   </div>
                 </div>
               )}

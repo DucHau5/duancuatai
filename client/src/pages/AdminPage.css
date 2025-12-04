@@ -487,9 +487,15 @@ body, html, #root {
   border: 1.5px solid var(--admin-border);
   border-radius: var(--admin-radius-sm);
   font-size: 15px;
+  color: var(--admin-text-primary);
   transition: all 0.2s ease;
   outline: none;
   font-family: inherit;
+}
+
+.form-product input::placeholder,
+.form-product textarea::placeholder {
+  color: var(--admin-text-tertiary);
 }
 
 .form-product input:focus,

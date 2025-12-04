@@ -1,0 +1,289 @@
+:root{font-family:Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;color-scheme:light dark;color:#213547;background-color:#f5f6fa}
+*{box-sizing:border-box}
+body,html,#root{height:100%;margin:0}
+
+/* Layout */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.page-container{max-width:1200px;margin:0 auto;padding:16px 24px}
+
+/* Logo */
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.logo-img {
+  height: 45px;
+  width: auto;
+  object-fit: contain;
+}
+
+.logo a {
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  color: #000;
+}
+
+/* Header */
+.header {
+  background: #111;
+  color: #fff;
+}
+
+.header-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 14px rgba(0,0,0,.15);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+}
+
+.header .logo a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 20px;
+}
+
+/* Search */
+.search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 600px;
+}
+
+.search input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid #333;
+  background: #1a1a1a;
+  color: #eee;
+}
+
+.search input::placeholder {
+  color: #999;
+}
+
+.search input:focus {
+  outline: none;
+  border-color: #1677ff;
+  box-shadow: 0 0 0 2px rgba(22,119,255,0.2);
+}
+
+.search button {
+  border: none;
+  background: #1677ff;
+  color: #fff;
+  border-radius: 999px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search button:hover {
+  background: #0050b3;
+}
+
+/* Icons */
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  text-decoration: none;
+  background: #1f1f1f;
+  border: 1px solid #333;
+  padding: 8px 10px;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.icon:hover {
+  background: #333;
+  border-color: #555;
+}
+
+.icon button {
+  all: unset;
+  cursor: pointer;
+}
+
+/* Cart icon with badge */
+.cart-icon {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #ff4d4f;
+  color: #fff;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 6px;
+  border: 2px solid #111;
+  min-width: 18px;
+  text-align: center;
+}
+
+/* Category bar */
+.category-bar {
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.category-scroll {
+  display: flex;
+  gap: 18px;
+  overflow: auto;
+  white-space: nowrap;
+  padding: 10px 24px;
+}
+
+.category-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.category-scroll::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.category-scroll::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 2px;
+}
+
+.category-scroll::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.category-item {
+  color: #111;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.category-item:hover {
+  color: #1677ff;
+}
+
+.category-item.active {
+  color: #1677ff;
+  border-bottom: 2px solid #1677ff;
+  padding-bottom: 8px;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .header-top {
+    padding: 10px 16px;
+    gap: 12px;
+  }
+
+  .header .logo a {
+    font-size: 18px;
+  }
+
+  .search {
+    max-width: 400px;
+  }
+
+  .search input {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+
+  .search button {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .icons {
+    gap: 8px;
+  }
+
+  .icon {
+    padding: 6px 8px;
+    font-size: 14px;
+  }
+
+  .category-scroll {
+    padding: 8px 16px;
+    gap: 12px;
+  }
+
+  .category-item {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-top {
+    flex-wrap: wrap;
+    padding: 8px 12px;
+  }
+
+  .search {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+    margin-top: 8px;
+  }
+
+  .logo {
+    order: 1;
+  }
+
+  .icons {
+    order: 2;
+  }
+
+  .category-scroll {
+    padding: 6px 12px;
+    gap: 10px;
+  }
+
+  .category-item {
+    font-size: 13px;
+  }
+}
+
+/* Animation for search focus */
+.search input:focus {
+  animation: searchPulse 0.3s ease;
+}
+
+@keyframes searchPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(22,119,255,0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(22,119,255,0.1);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(22,119,255,0);
+  }
+}

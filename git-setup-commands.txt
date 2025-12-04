@@ -1,0 +1,17 @@
+# Initialize Git repository
+git init
+
+# Add all files
+git add .
+
+# Create initial commit
+git commit -m "Initial commit - Shop Quần Áo AAA project"
+
+# Add remote repository
+git remote add origin https://github.com/HVTafi/shopAAA.git
+
+# Push to GitHub (first time)
+git push -u origin main
+
+# For subsequent pushes
+git push
